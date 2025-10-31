@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solstice TVL Timer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #1a1a1a; color: white; padding: 20px; }
+        #chart-container { max-width: 800px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; color: #00D4FF;">Solstice TVL Timer: Racing to $1B! ⏱️ (Proj. ~$3M/day growth)</h1>
+    <div id="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Now ($238M)', '$239M', '$240M', '$245M', '$250M', '$300M', '$500M', '$1B TGE Goal'],
+                datasets: [{
+                    label: 'TVL Growth ($M)',
+                    data: [238, 239, 240, 245, 250, 300, 500, 1000],
+                    borderColor: '#00D4FF',
+                    backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#00D4FF',
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 238,
+                        title: { display: true, text: 'TVL ($M)' },
+                        grid: { color: 'rgba(0, 212, 255, 0.1)' }
+                    },
+                    x: {
+                        title: { display: true, text: 'Milestones' },
+                        grid: { color: 'rgba(0, 212, 255, 0.1)' }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let milestone = context.parsed.y;
+                                let eta = Math.round((milestone - 238) / 3);
+                                return `TVL: $${milestone}M | ETA: ~${eta} days`;
+                            }
+                        }
+                    },
+                    animation: { duration: 2000, easing: 'easeInOutQuart' },
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
